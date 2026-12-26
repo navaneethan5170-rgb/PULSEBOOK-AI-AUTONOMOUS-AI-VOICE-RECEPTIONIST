@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PulseBook AI | Autonomous AI Lead &amp; Appointment Assistant</title>
+  <meta name="description" content="24/7 AI lead qualification, instant intent scoring, and real-time conflict-free appointment booking.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-emblem"><span>PB</span></div>
+    <p class="pre-label">PULSEBOOK AI · INITIALIZING</p>
+    <div class="pre-bar"><i></i></div>
+  </div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="#top" aria-label="PulseBook AI home">
+        <span class="brand-mark" aria-hidden="true">PB</span>
+        <span class="brand-name">PULSEBOOK <em>AI</em></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#assistant">Live AI</a>
+        <a href="#roi">ROI Calc</a>
+        <a href="#book">Scheduler</a>
+        <a href="#crm">Lead CRM</a>
+        <a href="#architecture">Capabilities</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="theme-switch" aria-pressed="false">Studio Light</button>
+        <a class="pill-btn pill-back" href="#crm">Lead CRM</a>
+        <a class="cta-btn" href="#book">Book Slot →</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="chapter-rail" aria-label="Page chapters">
+    <a href="#top" class="active" data-ch="top"><span>01</span></a>
+    <a href="#roi" data-ch="roi"><span>02</span></a>
+    <a href="#book" data-ch="book"><span>03</span></a>
+    <a href="#crm" data-ch="crm"><span>04</span></a>
+    <a href="#architecture" data-ch="architecture"><span>05</span></a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="aurora-field" aria-hidden="true"><span class="orb-a"></span><span class="orb-b"></span><span class="orb-c"></span></div>
+      <canvas class="hero-particles" id="hero-particles" aria-hidden="true"></canvas>
+      <div class="hero-backdrop-word" id="hero-watermark" aria-hidden="true">BOOKING</div>
+
+      <div class="wrap hero-shell">
+        <div class="hero-top-meta">
+          <span class="status-pill"><i class="dot" aria-hidden="true"></i> #1 Agentic Receptionist · Live MySQL</span>
+          <div class="industry-pills" id="industry-pills" role="group" aria-label="Select industry demo">
+            <button type="button" data-ind="clinic" aria-pressed="true">Medical &amp; Dental</button>
+            <button type="button" data-ind="realestate" aria-pressed="false">Real Estate</button>
+            <button type="button" data-ind="consulting" aria-pressed="false">Consulting</button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              Where <span class="hl">leads</span> meet
+              <a class="inline-slot-chip" href="#book" title="Jump to live scheduler"><i class="dot" aria-hidden="true"></i><span id="hero-live-slot">10:30 AM · Open</span></a>
+              in <em>1.4 seconds</em>.
+            </h1>
+            <p class="hero-sub">Autonomous AI receptionist that qualifies visitors, scores buying intent, locks conflict-free calendar slots in MySQL, and logs every enquiry automatically.</p>
+
+            <div class="hero-cta-row">
+              <a class="cta-btn cta-lg" href="#book">Schedule Appointment →</a>
+              <a class="ghost-btn" href="#crm">Open Live CRM</a>
+            </div>
+
+            <dl class="tele-strip" aria-label="Live telemetry">
+              <div><dt>Latency</dt><dd data-num="1.4" data-suffix="s">1.4s</dd></div>
+              <div><dt>Availability</dt><dd>24/7</dd></div>
+              <div><dt>Conflicts</dt><dd>0</dd></div>
+              <div><dt>Match Rate</dt><dd data-num="96" data-suffix="%">96%</dd></div>
+            </dl>
+          </div>
+
+          <div class="ai-panel" id="assistant" aria-label="Interactive AI Lead Assistant">
+            <div class="ai-head">
+              <div class="ai-agent">
+                <div class="orb-mini" aria-hidden="true"><span></span></div>
+                <div>
+                  <strong id="ai-title">PulseBook Receptionist · Medical &amp; Dental</strong>
+                  <span id="ai-status"><span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Listening · Calendar Synced</span>
+                </div>
+              </div>
+              <span class="intent-chip" id="ai-intent">Score: 88 · Warm</span>
+            </div>
+
+            <div class="ai-pipeline" id="ai-pipeline" aria-live="polite">
+              <span class="step on" data-pipe="intent">01 Intent</span>
+              <span class="step" data-pipe="calendar">02 Live Slots</span>
+              <span class="step" data-pipe="crm">03 MySQL Lock</span>
+              <button type="button" class="schema-toggle" id="schema-toggle" aria-pressed="false">{ } Schema</button>
+              <button type="button" class="schema-toggle" id="chat-reset" title="Reset conversation">Reset</button>
+            </div>
+
+            <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+            <pre class="schema-view" id="schema-view" hidden></pre>
+
+            <div class="quick-prompts" id="quick-prompts"></div>
+
+            <form class="chat-input-row" id="chat-form">
+              <label class="sr-only" for="chat-input">Ask the AI assistant</label>
+              <input type="text" id="chat-input" placeholder="Try: 'book tomorrow morning', 'cancel APT-1041', or send Name, Phone, Email…" autocomplete="off" maxlength="240">
+              <button type="submit" class="send-btn">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roi-section" id="roi" aria-labelledby="roi-title">
+      <div class="wrap">
+        <div class="ba-grid" aria-label="Before and after automation">
+          <div class="ba-card ba-before">
+            <span class="ba-label">Before · Manual Process</span>
+            <ul>
+              <li>Missed enquiries after hours &amp; weekends</li>
+              <li>4–12 hr reply delay loses 78% of hot leads</li>
+              <li>Manual spreadsheet calendar conflicts</li>
+            </ul>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-label">After · PulseBook AI</span>
+            <ul>
+              <li>&lt;1.4s 24/7 AI qualification &amp; intent scoring</li>
+              <li>Real-time MySQL slot locking (0 double-bookings)</li>
+              <li>3–5 hrs/week saved with live CRM &amp; .ICS invites</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="wrap roi-card">
+        <div class="roi-copy">
+          <span class="eyebrow">02 / Revenue Recovery</span>
+          <h2 id="roi-title">See What Slow Lead Replies Cost You</h2>
+          <p>78% of prospects book with the first business that replies. Adjust your weekly missed enquiries and average client value to calculate monthly revenue recovered.</p>
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="missed-leads">Missed enquiries / week</label>
+              <strong id="missed-val">12 leads</strong>
+            </div>
+            <input type="range" id="missed-leads" min="2" max="60" value="12">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="deal-value">Average client value</label>
+              <strong id="deal-val">₹8,000</strong>
+            </div>
+            <input type="range" id="deal-value" min="1500" max="50000" step="500" value="8000">
+          </div>
+        </div>
+        <div class="roi-metrics">
+          <div class="roi-box roi-primary">
+            <span>Estimated monthly revenue recovered</span>
+            <strong id="roi-monthly">₹1,34,400</strong>
+            <small>Based on 35% AI qualification-to-booking conversion</small>
+          </div>
+          <div class="roi-subgrid">
+            <div class="roi-box">
+              <span>Extra bookings / month</span>
+              <strong id="roi-bookings">17</strong>
+            </div>
+            <div class="roi-box">
+              <span>Staff hours saved / month</span>
+              <strong id="roi-hours">24 hrs</strong>
+            </div>
+          </div>
+          <a class="cta-btn" href="#book">Book A Live Consultation →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scheduler-section" id="book" aria-labelledby="book-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">03 / Conflict-Free Scheduler</span>
+          <h2 id="book-title">Lock a Live Appointment in MySQL</h2>
+          <p>Choose a service, date, and open slot. Booked slots are automatically disabled by MySQL so double-booking cannot happen.</p>
+        </div>
+
+        <div class="scheduler-grid">
+          <div class="cal-panel">
+            <div class="cal-block">
+              <h3>1. Choose consultation or service</h3>
+              <div class="service-options" id="service-options"></div>
+            </div>
+            <div class="cal-block">
+              <h3>2. Pick a date</h3>
+              <div class="date-strip" id="date-strip"></div>
+            </div>
+            <div class="cal-block">
+              <div class="slot-head">
+                <h3>3. Available time slots</h3>
+                <span class="slot-legend"><i class="leg-open"></i> Open <i class="leg-busy"></i> Booked</span>
+              </div>
+              <div class="slot-grid" id="slot-grid"></div>
+            </div>
+          </div>
+
+          <form class="booking-form" id="booking-form" novalidate>
+            <div class="summary-strip" id="booking-summary">
+              <span class="sum-tag" id="sum-industry">Medical &amp; Dental Clinic</span>
+              <strong id="sum-service">Dental Consultation &amp; Scan</strong>
+              <span id="sum-datetime">Select a date &amp; open slot</span>
+            </div>
+
+            <div class="field">
+              <label for="bk-name">Full name</label>
+              <input type="text" id="bk-name" name="name" required maxlength="80" placeholder="e.g. Karthik Raja">
+            </div>
+            <div class="field">
+              <label for="bk-phone">Phone / WhatsApp</label>
+              <input type="tel" id="bk-phone" name="phone" required maxlength="30" placeholder="+91 98765 43210">
+            </div>
+            <div class="field">
+              <label for="bk-email">Email address</label>
+              <input type="email" id="bk-email" name="email" required maxlength="120" placeholder="name@company.com">
+            </div>
+            <div class="field">
+              <label for="bk-notes">Requirement or notes <span class="opt">(optional)</span></label>
+              <textarea id="bk-notes" name="notes" rows="3" maxlength="1000" placeholder="Briefly describe what you need…"></textarea>
+            </div>
+
+            <button type="submit" class="cta-btn cta-full" id="bk-submit">Confirm Appointment →</button>
+            <div class="bk-status" id="bk-status" role="status" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="crm-section" id="crm" aria-labelledby="crm-title">
+      <div class="wrap">
+        <div class="crm-top">
+          <div>
+            <span class="eyebrow">04 / Unified Lead CRM</span>
+            <h2 id="crm-title">Real-Time Lead Pipeline &amp; Calendar</h2>
+            <p>Every booking made in the AI chat or scheduler writes directly to MySQL and updates this dashboard live.</p>
+          </div>
+          <div class="crm-filters" id="crm-filters" role="group" aria-label="Filter leads">
+            <input type="search" class="crm-search" id="crm-search" placeholder="Search ref, lead, slot…" aria-label="Search leads">
+            <button type="button" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" data-filter="Booked" aria-pressed="false">Booked</button>
+            <button type="button" data-filter="Hot" aria-pressed="false">Hot Intent</button>
+            <button type="button" data-filter="AI Chat" aria-pressed="false">From AI Chat</button>
+            <a class="crm-export-btn" id="crm-export" href="api/bookings.php?export=csv" download>Export CSV ↓</a>
+          </div>
+        </div>
+
+        <div class="crm-stats" id="crm-stats">
+          <div class="stat-tile"><span>Total Leads</span><strong id="stat-total">0</strong></div>
+          <div class="stat-tile"><span>Confirmed Bookings</span><strong id="stat-booked">0</strong></div>
+          <div class="stat-tile"><span>Avg Intent Score</span><strong id="stat-score">0</strong></div>
+          <div class="stat-tile"><span>AI Capture Share</span><strong id="stat-ai">0%</strong></div>
+        </div>
+
+        <div class="crm-table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Lead</th>
+                <th>Service</th>
+                <th>Date &amp; Slot</th>
+                <th>Intent Score</th>
+                <th>Channel</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="crm-tbody">
+              <tr><td colspan="7" class="crm-empty">Loading live appointments from MySQL…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bento-section" id="architecture" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">05 / System Bento</span>
+          <h2 id="arch-title">Engineered for Speed, Trust &amp; Conversions</h2>
+        </div>
+        <dl class="spec-meta" aria-label="Project specifications">
+          <div><dt>Industries</dt><dd>Clinics, Real Estate, Consulting</dd></div>
+          <div><dt>Capabilities</dt><dd>AI Lead Triage, Live Booking, CRM</dd></div>
+          <div><dt>Tech Stack</dt><dd>HTML5, CSS3, Vanilla JS, PHP 8, MySQL</dd></div>
+          <div><dt>Deliverables</dt><dd>Conflict Lock, .ICS Export, ROI Calc</dd></div>
+        </dl>
+        <div class="bento-grid">
+          <article class="bento bento-wide" data-bento="schema" tabindex="0">
+            <span class="bento-index">01</span>
+            <span class="bento-tag">Conversational Triage</span>
+            <h3>AI Lead Scoring Before Booking</h3>
+            <p>Extracts service intent, urgency, and preferred date from natural messages and routes qualified prospects straight into an open calendar slot.</p>
+          </article>
+          <article class="bento" data-bento="scheduler" tabindex="0">
+            <span class="bento-index">02</span>
+            <span class="bento-tag">Database Integrity</span>
+            <h3>MySQL Conflict Locking</h3>
+            <p>Unique date + slot constraints guarantee zero double-bookings even under concurrent traffic.</p>
+          </article>
+          <article class="bento" data-bento="ics" tabindex="0">
+            <span class="bento-index">03</span>
+            <span class="bento-tag">Calendar Sync</span>
+            <h3>Instant .ICS Invite Download</h3>
+            <p>Generates standard calendar invites compatible with Google Calendar, Apple Calendar, and Outlook.</p>
+          </article>
+          <article class="bento" data-bento="industry" tabindex="0">
+            <span class="bento-index">04</span>
+            <span class="bento-tag">Multi-Industry</span>
+            <h3>Clinics, Real Estate &amp; Agencies</h3>
+            <p>Switch services, triage questions, and scheduling windows in minutes for any appointment-driven business.</p>
+          </article>
+          <article class="bento bento-wide" data-bento="scheduler" tabindex="0">
+            <span class="bento-index">05</span>
+            <span class="bento-tag">Full-Stack Ready</span>
+            <h3>Launch On Any Domain &amp; Database</h3>
+            <p>Includes MySQL conflict-free scheduling, downloadable .ICS calendar invites, and live intent-scored lead tracking out of the box.</p>
+            <a class="cta-btn" href="#book">Try Live Scheduler →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p><strong>PULSEBOOK AI</strong> — Autonomous AI Lead &amp; Appointment Assistant</p>
+      <div class="footer-links">
+        <a href="#top">Top</a>
+        <a href="#assistant">Live AI</a>
+        <a href="#book">Scheduler</a>
+        <a href="#crm">CRM</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
